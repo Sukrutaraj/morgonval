@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samtalsmatta – Morgonval</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f7f7f7;
+      flex-direction: column;
+    }
+
+    h1 {
+      margin-bottom: 1rem;
+      font-size: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1rem;
+      max-width: 800px;
+    }
+
+    .choice {
+      width: 180px;
+      height: 180px;
+      background-color: white;
+      border: 3px solid #ccc;
+      border-radius: 20px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+      transition: transform 0.1s ease;
+      cursor: pointer;
+    }
+
+    .choice:active {
+      transform: scale(0.95);
+      background-color: #eef;
+    }
+
+    .choice img {
+      width: 90px;
+      height: 90px;
+      object-fit: contain;
+      margin-bottom: 0.5rem;
+    }
+
+    .label {
+      font-size: 1.2rem;
+      font-weight: bold;
+      color: #333;
+    }
+
+    .reset-btn {
+      margin-top: 1.5rem;
+      padding: 0.8rem 1.5rem;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 10px;
+      background-color: #2196F3;
+      color: white;
+      cursor: pointer;
+      box-shadow: 0 3px 6px rgba(0,0,0,0.2);
+      transition: background-color 0.2s ease;
+    }
+
+    .reset-btn:hover {
+      background-color: #1976D2;
+    }
+  </style>
+</head>
+<body>
+  <h1>Morgonval</h1>
+  <div class="grid" id="choicesGrid">
+    <button class="choice" onclick="playSound('ipad')">
+      <img src="ipad.png" alt="iPad">
+      <div class="label">iPad</div>
+    </button>
+
+    <button class="choice" onclick="playSound('choklad')">
+      <img src="choklad.png" alt="Choklad">
+      <div class="label">Choklad</div>
+    </button>
+
+    <button class="choice" onclick="playSound('dricka')">
+      <img src="dricka.png" alt="Dricka">
+      <div class="label">Dricka</div>
+    </button>
+
+    <button class="choice" onclick="playSound('frukt')">
+      <img src="frukt.png" alt="Frukt">
+      <div class="label">Frukt</div>
+    </button>
+
+    <button class="choice" onclick="playSound('godis')">
+      <img src="godis.png" alt="Godis">
+      <div class="label">Godis</div>
+    </button>
+
+    <button class="choice" onclick="playSound('kaka')">
+      <img src="kaka.png" alt="Kaka">
+      <div class="label">Kaka</div>
+    </button>
+
+    <button class="choice" onclick="playSound('mjolk')">
+      <img src="mjolk.png" alt="Mjölk">
+      <div class="label">Mjölk</div>
+    </button>
+
+    <button class="choice" onclick="playSound('varmchoklad')">
+      <img src="varmchoklad.png" alt="Varm choklad">
+      <div class="label">Varm choklad</div>
+    </button>
+  </div>
+
+  <button class="reset-btn" onclick="resetChoices()">Återställ val</button>
+
+  <!-- Ljudfiler -->
+  <audio id="ipad-sound" src="ipad.m4a"></audio>
+  <audio id="choklad-sound" src="choklad.m4a"></audio>
+  <audio id="dricka-sound" src="dricka.m4a"></audio>
+  <audio id="frukt-sound" src="frukt.m4a"></audio>
+  <audio id="godis-sound" src="godis.m4a"></audio>
+  <audio id="kaka-sound" src="kaka.m4a"></audio>
+  <audio id="mjolk-sound" src="mjolk.m4a"></audio>
+  <audio id="varmchoklad-sound" src="varmchoklad.m4a"></audio>
+
+  <script>
+    function playSound(choice) {
+      const sound = document.getElementById(choice + '-sound');
+      if (sound) {
+        sound.currentTime = 0;
+        sound.play();
+      }
+    }
+
+    function resetChoices() {
+      // Vald effekt: t.ex. blink eller markering kan tas bort här
+      // Just nu finns ingen visuell markering, men funktionen finns för framtida utveckling
+      alert('Alla val är återställda');
+    }
+  </script>
+</body>
+</html>
